@@ -5,10 +5,10 @@
     ids: [], idx: 0, answers: {}, started: false, finished: false, demo: false };
 
   var DEMO = [
-    { id: 'd1', lesson: 'مثال', source: 'مثال تجريبي', q: 'Which of the following is the powerhouse of the cell?', options: ['Nucleus', 'Mitochondrion', 'Ribosome', 'Golgi apparatus', 'Lysosome'], correct: 1, why: 'The mitochondrion produces most of the cell ATP by oxidative phosphorylation, which is why it is called the powerhouse of the cell.' },
-    { id: 'd2', lesson: 'مثال', source: 'مثال تجريبي', q: 'A cell is placed in a hypertonic solution. What happens to it?', options: ['It swells and bursts', 'It shrinks (crenation)', 'Nothing changes', 'It divides', 'It becomes turgid'], correct: 1, why: 'Water leaves the cell by osmosis towards the higher solute concentration outside, so the cell shrinks. This is crenation in animal cells.' },
-    { id: 'd3', lesson: 'مثال', source: 'مثال تجريبي', q: 'Which tissue type lines the inner surface of blood vessels?', options: ['Simple squamous epithelium', 'Stratified squamous epithelium', 'Skeletal muscle', 'Cartilage', 'Adipose tissue'], correct: 0, why: 'Blood vessels are lined by a single layer of flat cells (simple squamous endothelium) to allow easy diffusion and a smooth surface for blood flow.' },
-    { id: 'd4', lesson: 'مثال', source: 'مثال تجريبي', q: 'The sternum is an example of which type of bone?', options: ['Long bone', 'Short bone', 'Flat bone', 'Irregular bone', 'Sesamoid bone'], correct: 2, why: 'Flat bones are thin and often curved, with two plates of compact bone around spongy bone, as in the sternum and the skull vault.' }
+    { id: 'd1', lesson: 'Example', source: 'Sample question', q: 'Which of the following is the powerhouse of the cell?', options: ['Nucleus', 'Mitochondrion', 'Ribosome', 'Golgi apparatus', 'Lysosome'], correct: 1, why: 'The mitochondrion produces most of the cell ATP by oxidative phosphorylation, which is why it is called the powerhouse of the cell.' },
+    { id: 'd2', lesson: 'Example', source: 'Sample question', q: 'A cell is placed in a hypertonic solution. What happens to it?', options: ['It swells and bursts', 'It shrinks (crenation)', 'Nothing changes', 'It divides', 'It becomes turgid'], correct: 1, why: 'Water leaves the cell by osmosis towards the higher solute concentration outside, so the cell shrinks. This is crenation in animal cells.' },
+    { id: 'd3', lesson: 'Example', source: 'Sample question', q: 'Which tissue type lines the inner surface of blood vessels?', options: ['Simple squamous epithelium', 'Stratified squamous epithelium', 'Skeletal muscle', 'Cartilage', 'Adipose tissue'], correct: 0, why: 'Blood vessels are lined by a single layer of flat cells (simple squamous endothelium) to allow easy diffusion and a smooth surface for blood flow.' },
+    { id: 'd4', lesson: 'Example', source: 'Sample question', q: 'The sternum is an example of which type of bone?', options: ['Long bone', 'Short bone', 'Flat bone', 'Irregular bone', 'Sesamoid bone'], correct: 2, why: 'Flat bones are thin and often curved, with two plates of compact bone around spongy bone, as in the sternum and the skull vault.' }
   ];
 
   function sessKey() { return 'fy-qb-' + (S.sub ? S.sub.id : 'x'); }
@@ -40,17 +40,17 @@
     var qs = (S.data.questions || []);
     var saved = FY.store.get(sessKey(), null);
     var resume = (saved && saved.started && !saved.finished && saved.ids && saved.ids.length)
-      ? '<div class="resume"><span>عندك جلسة محفوظة · ' + (saved.mode === 'exam' ? 'الامتحان' : 'التدريب') + ' · ' + Object.keys(saved.answers || {}).length + ' / ' + saved.ids.length + '</span><span style="flex:1"></span><button data-resume="1">كمّل</button><button class="x" data-drop="1">ابدأ من جديد</button></div>' : '';
+      ? '<div class="resume"><span>You have a saved session · ' + (saved.mode === 'exam' ? 'Exam' : 'Practice') + ' · ' + Object.keys(saved.answers || {}).length + ' / ' + saved.ids.length + '</span><span style="flex:1"></span><button data-resume="1">Resume</button><button class="x" data-drop="1">Start over</button></div>' : '';
     if (!qs.length) {
-      return resume + '<div class="empty"><div class="em">❓</div><h3>بنك الأسئلة فاضي دلوقتي</h3><p>أول ما أسئلة ' + esc(S.sub.ar) + ' تتنزل هتلاقيها هنا بكل حاجة:</p><ul><li>MCQ بخمس اختيارات + الإجابة وسببها</li><li>وسم لكل سؤال: المحاضرة والمصدر (فورمتيف / امتحان / دكتور)</li><li>فلتر بالمحاضرة وبالمصدر</li><li>وضع تدريب (تصحيح فوري) ووضع امتحان (نتيجة في الآخر)</li><li>10 / 20 / 40 / الكل · ترتيب عشوائي · خريطة أسئلة · استكمال جلسة محفوظة</li><li>قسم العملي: صور سلايدات وأسئلة عليها</li></ul><p>وممكن تشوف الشكل شغال على مثال صغير من غير ما تستنى المحتوى.</p><button class="btn go" data-demo="1" style="border:0;cursor:pointer">جرّب مثال سريع (٤ أسئلة)</button></div>';
+      return resume + '<div class="empty"><div class="em">❓</div><h3>The question bank is empty for now</h3><p>As soon as the ' + esc(S.sub.ar) + ' questions arrive they will land here with everything:</p><ul><li>MCQ with five options, the right answer and its reason</li><li>A tag on every question: the lecture and the source</li><li>Filter by lecture and by source</li><li>Practice mode (feedback after each) and Exam mode (result at the end)</li><li>10 / 20 / 40 / all · shuffle · question navigator · a saved session that resumes</li><li>A practical section: slide photos with questions on them</li></ul><p>You can also see the whole flow on a small demo without waiting for content.</p><button class="btn go" data-demo="1" style="border:0;cursor:pointer">Try a quick demo (4 questions)</button></div>';
     }
-    return resume + '<div class="setup"><div class="seg" id="modeSeg"><button data-mode="practice" class="' + (S.mode === 'practice' ? 'on' : '') + '">التدريب<small>تصحيح بعد كل سؤال</small></button><button data-mode="exam" class="' + (S.mode === 'exam' ? 'on' : '') + '">الامتحان<small>النتيجة في الآخر</small></button></div>' +
-      '<div class="fields"><div class="field"><label>المحاضرة</label><select class="sel2" id="fLesson"><option value="all">كل المحاضرات</option>' + lessons().map(function (l) { return '<option' + (S.lesson === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field"><label>المصدر</label><select class="sel2" id="fSource"><option value="all">كل المصادر</option>' + sources().map(function (l) { return '<option' + (S.source === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field"><label>عدد الأسئلة</label><select class="sel2" id="fCount"><option value="10">10</option><option value="20"' + (S.count === 20 ? ' selected' : '') + '>20</option><option value="40">40</option><option value="all">الكل</option></select></div>' +
-      '<div class="field"><label>ترتيب</label><label class="switch"><input type="checkbox" id="fShuffle"' + (S.shuffle ? ' checked' : '') + '> عشوائي</label></div></div>' +
-      '<div class="actions"><button id="startBtn">ابدأ ' + (S.mode === 'exam' ? 'الامتحان' : 'التدريب') + '</button></div>' +
-      '<p class="cnt" id="poolInfo" style="color:var(--mut);font-size:13px;margin:8px 0 0">' + qs.length + ' سؤال متاح في ' + esc(S.sub.ar) + '</p></div>';
+    return resume + '<div class="setup"><div class="seg" id="modeSeg"><button data-mode="practice" class="' + (S.mode === 'practice' ? 'on' : '') + '">Practice<small>Feedback after each question</small></button><button data-mode="exam" class="' + (S.mode === 'exam' ? 'on' : '') + '">Exam<small>Result at the end</small></button></div>' +
+      '<div class="fields"><div class="field"><label>Lecture</label><select class="sel2" id="fLesson"><option value="all">All lectures</option>' + lessons().map(function (l) { return '<option' + (S.lesson === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label>Source</label><select class="sel2" id="fSource"><option value="all">All sources</option>' + sources().map(function (l) { return '<option' + (S.source === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label>Questions</label><select class="sel2" id="fCount"><option value="10">10</option><option value="20"' + (S.count === 20 ? ' selected' : '') + '>20</option><option value="40">40</option><option value="all">All</option></select></div>' +
+      '<div class="field"><label>Order</label><label class="switch"><input type="checkbox" id="fShuffle"' + (S.shuffle ? ' checked' : '') + '> Shuffle</label></div></div>' +
+      '<div class="actions"><button id="startBtn">Start ' + (S.mode === 'exam' ? 'exam' : 'practice') + '</button></div>' +
+      '<p class="cnt" id="poolInfo" style="color:var(--mut);font-size:13px;margin:8px 0 0">' + qs.length + ' questions available in ' + esc(S.sub.ar) + '</p></div>';
   }
 
   /* ---------- run ---------- */
@@ -65,9 +65,9 @@
       else if (picked === oi) c += ' pick';
       return '<button class="' + c + '" data-opt="' + oi + '"><b>' + 'ABCDE'[oi] + ')</b> ' + esc(o) + '</button>';
     }).join('');
-    return '<div class="' + cls + '"><div class="qh"><span class="qn">سؤال ' + (i + 1) + ' من ' + total + '</span>' + (q.lesson ? '<span class="tag">' + esc(q.lesson) + '</span>' : '') + (q.source ? '<span class="tag">' + esc(q.source) + '</span>' : '') + '</div>' +
+    return '<div class="' + cls + '"><div class="qh"><span class="qn">Question ' + (i + 1) + ' of ' + total + '</span>' + (q.lesson ? '<span class="tag">' + esc(q.lesson) + '</span>' : '') + (q.source ? '<span class="tag">' + esc(q.source) + '</span>' : '') + '</div>' +
       '<p class="qs">' + esc(q.q) + '</p>' + opts +
-      '<div class="exp"><div class="exh">الإجابة الصح وسببها</div><div class="exb" dir="ltr"><b>Answer: ' + 'ABCDE'[q.correct] + '</b> — ' + esc(q.why || '') + '</div></div></div>';
+      '<div class="exp"><div class="exh">The right answer and why</div><div class="exb" dir="ltr"><b>Answer: ' + 'ABCDE'[q.correct] + '</b> — ' + esc(q.why || '') + '</div></div></div>';
   }
   function navHTML() {
     return '<div class="qnav">' + S.ids.map(function (id, i) {
@@ -82,14 +82,14 @@
     var q = cur(); if (!q) return '';
     var answered = Object.keys(S.answers).length;
     var scoreTxt = S.mode === 'practice'
-      ? (function () { var r = 0; S.ids.forEach(function (id) { if (S.answers[id] === S.byId[id].correct) r++; }); return 'صح ' + r + ' من ' + answered; })()
-      : answered + ' من ' + S.ids.length + ' متجاوب';
+      ? (function () { var r = 0; S.ids.forEach(function (id) { if (S.answers[id] === S.byId[id].correct) r++; }); return 'Right ' + r + ' of ' + answered; })()
+      : answered + ' of ' + S.ids.length + ' answered';
     var pctDone = S.ids.length ? Math.round(answered * 100 / S.ids.length) : 0;
-    return '<div class="scorebar"><span>' + (S.mode === 'exam' ? 'امتحان' : 'تدريب') + '</span><span class="sp"></span><span>' + scoreTxt + '</span>' +
-      '<button data-finish="1" class="' + (S.mode === 'exam' ? '' : 'rs') + '">' + (S.mode === 'exam' ? 'سلّم' : 'خلّص') + '</button>' +
+    return '<div class="scorebar"><span>' + (S.mode === 'exam' ? 'Exam' : 'Practice') + '</span><span class="sp"></span><span>' + scoreTxt + '</span>' +
+      '<button data-finish="1" class="' + (S.mode === 'exam' ? '' : 'rs') + '">' + (S.mode === 'exam' ? 'Submit' : 'Finish') + '</button>' +
       '<div class="pbar" style="width:' + pctDone + '%"></div></div>' +
       navHTML() + '<div id="qbox">' + qcardHTML(q, S.idx, S.ids.length) + '</div>' +
-      '<div class="actions"><button class="ghost" data-prev="1"' + (S.idx === 0 ? ' disabled' : '') + '>⟶ السابق</button><button data-next="1">التالي ⟵</button></div>';
+      '<div class="actions"><button class="ghost" data-prev="1"' + (S.idx === 0 ? ' disabled' : '') + '>← Previous</button><button data-next="1">Next →</button></div>';
   }
 
   function ringSVG(pct) {
@@ -112,10 +112,10 @@
       rows += '<div class="row ' + cls + '"><b>' + (i + 1) + '</b><span style="flex:1">' + esc(q.q) + '</span><b style="color:' + (cls === 'ok' ? 'var(--ok)' : cls === 'no' ? 'var(--bad)' : 'var(--mut)') + '">' + (a == null ? '—' : 'ABCDE'[a]) + '</b></div>';
     });
     var pct = S.ids.length ? Math.round(right * 100 / S.ids.length) : 0;
-    return '<div class="rescard">' + ringSVG(pct) + '<div style="font-weight:800">' + right + ' من ' + S.ids.length + '</div>' +
-      '<div class="line"><span class="r">صح ' + right + '</span><span class="w">غلط ' + wrong + '</span><span class="b">فاضي ' + blank + '</span></div>' +
-      '<div class="actions" style="justify-content:center"><button data-retry-wrong="1">راجع الغلط بس</button><button class="ghost" data-again="1">جلسة جديدة</button></div></div>' +
-      '<h3 style="margin:14px 0 6px">المراجعة</h3><div class="rev">' + rows + '</div>';
+    return '<div class="rescard">' + ringSVG(pct) + '<div style="font-weight:800">' + right + ' of ' + S.ids.length + '</div>' +
+      '<div class="line"><span class="r">Right ' + right + '</span><span class="w">Wrong ' + wrong + '</span><span class="b">Blank ' + blank + '</span></div>' +
+      '<div class="actions" style="justify-content:center"><button data-retry-wrong="1">Review wrong only</button><button class="ghost" data-again="1">New session</button></div></div>' +
+      '<h3 style="margin:14px 0 6px">Review</h3><div class="rev">' + rows + '</div>';
   }
 
   /* ---------- render ---------- */
@@ -145,7 +145,7 @@
       if (d) { S.mode = d; S.started = false; render(); return; }
       if (t.id === 'startBtn') {
         S.lesson = $('#fLesson').value; S.source = $('#fSource').value; S.count = $('#fCount').value; S.shuffle = $('#fShuffle').checked;
-        var list = pool(); if (!list.length) { alert('مفيش أسئلة في الاختيار ده'); return; }
+        var list = pool(); if (!list.length) { alert('No questions match this selection'); return; }
         startSession(list, false); return;
       }
       if (t.hasAttribute('data-demo')) { S.shuffle = true; startSession(DEMO.slice(), true); return; }
@@ -176,7 +176,7 @@
       if (t.hasAttribute('data-again')) { S.started = false; S.finished = false; clearSave(); render(); return; }
       if (t.hasAttribute('data-retry-wrong')) {
         var wrongList = S.ids.filter(function (id) { return S.answers[id] != null && S.answers[id] !== S.byId[id].correct; });
-        if (!wrongList.length) { alert('مفيش غلط 🎉'); return; }
+        if (!wrongList.length) { alert('Nothing wrong 🎉'); return; }
         S.ids = wrongList; S.idx = 0; S.answers = {}; S.finished = false; S.mode = 'practice'; save(); render(); return;
       }
     });
@@ -195,19 +195,19 @@
     var onlyBm = S.onlyBm;
     var list = onlyBm ? st.filter(function (s) { return bm.indexOf(s.id) >= 0; }) : st.slice();
     if (S.stShuffle) shuffleArr(list);
-    var head = '<div class="actions" style="margin:6px 0 4px"><button class="ghost" id="stShuffle">اخلط المحطات</button>' +
-      '<button class="ghost" id="stHide">' + (S.hideSlide ? 'إظهار أرقام السلايدات' : 'اخفي أرقام السلايدات') + '</button>' +
-      '<button class="ghost" id="stBm">' + (onlyBm ? 'عرض الكل' : 'المحفوظة بس (' + bm.length + ')') + '</button></div>';
+    var head = '<div class="actions" style="margin:6px 0 4px"><button class="ghost" id="stShuffle">Shuffle stations</button>' +
+      '<button class="ghost" id="stHide">' + (S.hideSlide ? 'Show slide numbers' : 'Hide slide numbers') + '</button>' +
+      '<button class="ghost" id="stBm">' + (onlyBm ? 'Show all' : 'Bookmarked (' + bm.length + ')') + '</button></div>';
     if (!st.length) {
-      return head + '<div class="empty"><div class="em">✍️</div><h3>قسم العملي لسه فاضي</h3><p>هيتضاف هنا: صورة السلايد + أسئلة مرقّمة عليها، زرار إظهار الإجابة، علامة مرجعية، خلط، وإخفاء رقم السلايد.</p></div>';
+      return head + '<div class="empty"><div class="em">✍️</div><h3>The practical section is empty for now</h3><p>This is where the slide photo goes, with numbered questions on it, a reveal-answer button, bookmarks, shuffle and hide-slide-number.</p></div>';
     }
     return head + list.map(function (s) {
       var marked = bm.indexOf(s.id) >= 0;
-      return '<section class="stn"><div class="hd"><span class="nm">' + esc(s.title || 'محطة') + '</span>' + (S.hideSlide ? '' : (s.slide ? '<span class="sl">سلايد ' + esc(s.slide) + '</span>' : '')) +
-        '<span class="sp"></span><button class="bm' + (marked ? ' on' : '') + '" data-bm="' + esc(s.id) + '">' + (marked ? '★ محفوظة' : '☆ احفظ') + '</button></div>' +
-        '<div class="img">' + (s.image ? '<img src="' + esc(s.image) + '" alt="' + esc(s.title || '') + '" loading="lazy">' : '<div style="color:#94a3b8;padding:26px 10px;font-size:13.5px">الصورة هتتحط هنا</div>') + '</div>' +
+      return '<section class="stn"><div class="hd"><span class="nm">' + esc(s.title || 'Station') + '</span>' + (S.hideSlide ? '' : (s.slide ? '<span class="sl">Slide ' + esc(s.slide) + '</span>' : '')) +
+        '<span class="sp"></span><button class="bm' + (marked ? ' on' : '') + '" data-bm="' + esc(s.id) + '">' + (marked ? '★ Saved' : '☆ Save') + '</button></div>' +
+        '<div class="img">' + (s.image ? '<img src="' + esc(s.image) + '" alt="' + esc(s.title || '') + '" loading="lazy">' : '<div style="color:#94a3b8;padding:26px 10px;font-size:13.5px">The image goes here</div>') + '</div>' +
         '<div class="qs2">' + (s.questions || []).map(function (q, i) {
-          return '<div class="item"><div class="qtext"><span class="num2">' + (i + 1) + '</span><span dir="auto">' + esc(q.q) + '</span></div><button class="rv-btn" data-rev="1">إظهار الإجابة</button><div class="ans">' + esc(q.a) + '</div></div>';
+          return '<div class="item"><div class="qtext"><span class="num2">' + (i + 1) + '</span><span dir="auto">' + esc(q.q) + '</span></div><button class="rv-btn" data-rev="1">Reveal answer</button><div class="ans">' + esc(q.a) + '</div></div>';
         }).join('') + '</div></section>';
     }).join('');
   }
@@ -225,7 +225,7 @@
       }
       if (t.hasAttribute('data-rev')) {
         var item = t.closest('.item'); item.classList.toggle('open');
-        t.textContent = item.classList.contains('open') ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+        t.textContent = item.classList.contains('open') ? 'Hide answer' : 'Reveal answer';
       }
     });
   }
