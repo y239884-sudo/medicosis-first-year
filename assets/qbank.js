@@ -93,7 +93,7 @@
   }
 
   function ringSVG(pct) {
-    return '<svg class="ring" width="152" height="152" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5a4"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs>' +
+    return '<svg class="ring" width="152" height="152" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#561c24"/><stop offset=".55" stop-color="#a8611f"/><stop offset="1" stop-color="#f5cf75"/></linearGradient></defs>' +
       '<circle class="bgc" cx="50" cy="50" r="45"/><circle class="fgc" cx="50" cy="50" r="45"/><text x="50" y="58" text-anchor="middle">' + pct + '%</text></svg>';
   }
   function animateRing() {
