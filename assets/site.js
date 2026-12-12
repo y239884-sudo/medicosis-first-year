@@ -32,6 +32,16 @@
     hero2: '<svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"><path d="M100 168S44 132 44 92c0-18 13-31 29-31 13 0 21 8 27 18 6-10 14-18 27-18 16 0 29 13 29 31 0 40-56 76-56 76z" stroke-opacity=".55"/><path d="M20 100h26l8-16 10 32 8-16h72" stroke-opacity=".7"/></svg>'
   };
   FY.ART = ART;
+
+  var COVER = {
+    anatomy: '<svg viewBox="0 0 320 78" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#0f766e" stroke-opacity=".55" stroke-width="2"><path d="M18 58c22-30 46-44 74-44s52 14 74 44"/><path d="M30 66c20-26 40-38 62-38s42 12 62 38"/></g><g fill="#0f766e" fill-opacity=".85"><circle cx="52" cy="34" r="9"/><circle cx="72" cy="26" r="7"/><circle cx="94" cy="22" r="6"/></g><g fill="none" stroke="#1d4ed8" stroke-opacity=".45" stroke-width="2"><path d="M170 60h60M200 60v-18M182 42h36"/><circle cx="182" cy="42" r="4"/><circle cx="218" cy="42" r="4"/></g><g fill="#1d4ed8" fill-opacity=".25"><rect x="244" y="18" width="58" height="44" rx="10"/></g><path d="M252 40h42" stroke="#1d4ed8" stroke-opacity=".6" stroke-width="3"/></svg>',
+    histology: '<svg viewBox="0 0 320 78" preserveAspectRatio="xMidYMid slice"><g stroke="#7c3aed" stroke-opacity=".35" fill="#7c3aed" fill-opacity=".10"><circle cx="40" cy="26" r="18"/><circle cx="76" cy="48" r="22"/><circle cx="120" cy="24" r="16"/><circle cx="156" cy="52" r="20"/><circle cx="196" cy="26" r="18"/><circle cx="236" cy="50" r="21"/><circle cx="278" cy="26" r="17"/></g><g fill="#6d28d9" fill-opacity=".65"><circle cx="40" cy="26" r="4"/><circle cx="76" cy="48" r="5"/><circle cx="120" cy="24" r="4"/><circle cx="156" cy="52" r="5"/><circle cx="196" cy="26" r="4"/><circle cx="236" cy="50" r="5"/><circle cx="278" cy="26" r="4"/></g></svg>',
+    physiology: '<svg viewBox="0 0 320 78" preserveAspectRatio="xMidYMid slice"><path d="M0 52h34l10-26 12 44 12-34 10 16h30" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-opacity=".75"/><path d="M196 62S166 46 166 32c0-9 7-15 15-15 6 0 10 4 13 8 3-4 7-8 13-8 8 0 15 6 15 15 0 14-30 30-30 30z" fill="#e11d48" fill-opacity=".18" stroke="#e11d48" stroke-opacity=".7" stroke-width="2"/><path d="M250 52h58" stroke="#e11d48" stroke-opacity=".3" stroke-width="2"/><circle cx="132" cy="24" r="6" fill="#e11d48" fill-opacity=".3"/></svg>',
+    biochemistry: '<svg viewBox="0 0 320 78" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#0891b2" stroke-opacity=".55" stroke-width="2"><path d="M30 20l16 9v18l-16 9-16-9V29z"/><path d="M62 20l16 9v18l-16 9-16-9V29z"/><path d="M94 20l16 9v18l-16 9-16-9V29z"/><path d="M126 20l16 9v18l-16 9-16-9V29z"/></g><g fill="#0891b2" fill-opacity=".55"><circle cx="30" cy="38" r="3"/><circle cx="62" cy="38" r="3"/><circle cx="94" cy="38" r="3"/><circle cx="126" cy="38" r="3"/></g><path d="M172 66c0-24 14-44 34-44s34 20 34 44" fill="none" stroke="#0e7490" stroke-opacity=".6" stroke-width="2.5"/><path d="M172 66c0-24 14-44 34-44s34 20 34 44" fill="none" stroke="#22d3ee" stroke-opacity=".5" stroke-width="2.5" transform="translate(26 0)"/><circle cx="276" cy="26" r="10" fill="#0e7490" fill-opacity=".25"/></svg>',
+    embryology: '<svg viewBox="0 0 320 78" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#ea580c" stroke-opacity=".5" stroke-width="2"><ellipse cx="70" cy="40" rx="42" ry="30"/><ellipse cx="70" cy="40" rx="26" ry="18"/></g><circle cx="70" cy="40" r="8" fill="#ea580c" fill-opacity=".55"/><g fill="none" stroke="#b45309" stroke-opacity=".45" stroke-width="2"><path d="M150 66c18-4 24-18 12-24s-30 6-24 20 34 12 40-4"/></g><g fill="#f59e0b" fill-opacity=".28"><circle cx="240" cy="30" r="14"/><circle cx="268" cy="48" r="10"/><circle cx="292" cy="26" r="7"/></g></svg>'
+  };
+  FY.COVER = COVER;
+
   function artFor(s) { return ART[s.id] || ART[s.icon] || ART.book; }
 
   /* ---------- motion helpers ---------- */
@@ -85,7 +95,7 @@
   /* theme */
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
-    $$('[data-theme-label]').forEach(function (b) { b.textContent = t === 'dark' ? 'نهاري' : 'ليلي'; });
+    $$('[data-theme-label]').forEach(function (b) { b.textContent = t === 'dark' ? 'Light' : 'Dark'; });
   }
   FY.theme = function () {
     var t = FY.store.get('fy-theme', 'light');
@@ -121,9 +131,9 @@
     if (!sub) return;
     var el = document.createElement('nav'); el.className = 'qnav2';
     var here = location.pathname.split('/').pop() || 'index.html';
-    el.innerHTML = '<a href="index.html">الرئيسية</a>' +
-      '<a href="' + sub.explain + '"' + (here === sub.explain ? ' class="on"' : '') + '>الشرح</a>' +
-      '<a href="' + sub.questions + '"' + (here === sub.questions ? ' class="on"' : '') + '>الأسئلة</a>';
+    el.innerHTML = '<a href="index.html">Home</a>' +
+      '<a href="' + sub.explain + '"' + (here === sub.explain ? ' class="on"' : '') + '>Lectures</a>' +
+      '<a href="' + sub.questions + '"' + (here === sub.questions ? ' class="on"' : '') + '>Questions</a>';
     document.body.appendChild(el);
     var last = 0;
     window.addEventListener('scroll', function () {
@@ -141,11 +151,11 @@
   };
 
   /* ---------- lecture renderer ---------- */
-  var NB = { imp: 'أهم النقاط', simple: 'Simple English', egy: 'بالمصري', mech: 'الميكانيزم', memo: 'Memory Aid', joke: 'نكتة على النقطة', orig: 'صفحة المحاضرة الأصلية' };
+  var NB = { imp: 'Key points', simple: 'Simple English', egy: 'In Egyptian Arabic', mech: 'Mechanism', memo: 'Memory Aid', joke: 'A joke on the point', orig: 'Original lecture page' };
   function blockHTML(b) {
     if (!b || !b.t) return '';
     switch (b.t) {
-      case 'mm': return '<div class="mmbox reveal"><div class="mmbar"><span class="mmt">الخريطة الذهنية</span></div><div class="mmwrap">' + (b.svg || '') + '</div></div>';
+      case 'mm': return '<div class="mmbox reveal"><div class="mmbar"><span class="mmt">Mind map</span></div><div class="mmwrap">' + (b.svg || '') + '</div></div>';
       case 'card': return '<div class="card reveal"><h3>' + FY.esc(b.title || '') + '</h3>' + (b.html || '') + '</div>';
       case 'imp': return '<div class="nb imp reveal"><span class="lb">' + NB.imp + '</span><ul>' + (b.items || []).map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul></div>';
       case 'table': return '<div class="tw reveal"><table><thead><tr>' + (b.head || []).map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + (b.rows || []).map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td' + (i === 0 ? ' class="k"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
@@ -162,24 +172,24 @@
     if (!mount) return;
     var L = (data && data.lectures) || [];
     var ov = '<section class="sec active" id="overview"><div class="hero"><div class="rings"></div><div class="hero-art2">' + ART.hero2 + '</div><div class="hero-art">' + artFor(subject) + '</div>' +
-      '<p class="kick">' + FY.esc(subject.en.toUpperCase()) + ' · ' + FY.esc(subject.ar) + '</p><h1>' + FY.esc(subject.ar) + '</h1><p class="sub">شرح المحاضرات بنفس شكل صفحات المحاضرات</p>' +
+      '<p class="kick">' + FY.esc(subject.en.toUpperCase()) + '</p><h1>' + FY.esc(subject.en) + '</h1><p class="sub">Lecture notes in the same layout as the lecture pages</p>' +
       (L.length ? '<div class="chips">' + L.map(function (l) { return '<span class="chip">' + FY.esc(l.title) + '</span>'; }).join('') + '</div>' : '') +
-      '<div class="badge">Yahya Ali</div><br><a class="btn" href="#lectures">' + (L.length ? 'ابدأ المذاكرة ⬇' : 'المحتوى جاي قريب') + '</a></div>' +
-      '<div class="note">المذاكرة من الموبايل: التابات فوق بتفتح محاضرة واحدة في المرة، وفيه بحث فوق بيوصل لأي كلمة.</div></section>';
+      '<div class="badge">Yahya Ali</div><br><a class="btn" href="#lectures">' + (L.length ? 'Start studying ⬇' : 'Content coming soon') + '</a></div>' +
+      '<div class="note">On a phone: the tabs above open one lecture at a time, and the search box jumps to any word.</div></section>';
     var html = ov;
     L.forEach(function (l, i) {
       var done = FY.store.get('fy-done-' + subject.id, []).indexOf(l.id) >= 0;
       html += '<section class="sec" id="' + FY.esc(l.id) + '" style="--ac:' + (l.color || subject.color) + '">' +
         '<div class="sh"><div class="art">' + artFor(subject) + '</div><div class="num">' + (l.n || i + 1) + '</div><div><h2>' + FY.esc(l.title) + '</h2>' + (l.source ? '<p>' + FY.esc(l.source) + '</p>' : '') + '</div></div>' +
         (l.blocks || []).map(blockHTML).join('') +
-        '<label class="mem reveal"><input type="checkbox" data-done="' + FY.esc(l.id) + '"' + (done ? ' checked' : '') + '> حفظت القسم ده</label></section>';
+        '<label class="mem reveal"><input type="checkbox" data-done="' + FY.esc(l.id) + '"' + (done ? ' checked' : '') + '> I have memorised this section</label></section>';
     });
     if (!L.length) {
-      html += '<section class="sec" id="empty"><div class="empty reveal"><div class="em">✍️</div><h3>المحتوى لسه بيتجهز</h3><p>أول ما محاضرات ' + FY.esc(subject.ar) + ' تنزل هتلاقيها هنا بنفس الشكل:</p><ul><li>خريطة ذهنية ملوّنة لكل محاضرة</li><li>أهم النقاط والشرح بجداول وكروت مقارنة</li><li>Simple English وبالمصري مع مثال من الحياة</li><li>الميكانيزم بالخطوات و Memory Aid</li><li>صفحة المحاضرة الأصلية في بلوك مقفول</li></ul><p>الصفحة دي بتتقري من ملف بيانات واحد، فإضافة محاضرة جديدة مش محتاجة أي تعديل في الكود.</p></div></section>';
+      html += '<section class="sec" id="empty"><div class="empty reveal"><div class="em">✍️</div><h3>Content is on its way</h3><p>As soon as the ' + FY.esc(subject.en) + ' lectures arrive they will appear here in this layout:</p><ul><li>A coloured mind map for every lecture</li><li>Key points and explanations in tables and comparison cards</li><li>Simple English and an Egyptian Arabic walk-through with a life example</li><li>The mechanism in steps, plus a Memory Aid</li><li>The original lecture page in a closed block</li></ul><p>This page reads from one data file, so adding a lecture is a data edit, not a rebuild.</p></div></section>';
     }
     mount.innerHTML = html;
     if (tabs) {
-      tabs.innerHTML = '<button class="tab on" data-go="overview" style="--ac2:' + subject.color + '">🏠 نظرة عامة</button>' +
+      tabs.innerHTML = '<button class="tab on" data-go="overview" style="--ac2:' + subject.color + '">🏠 Overview</button>' +
         L.map(function (l, i) { return '<button class="tab" data-go="' + FY.esc(l.id) + '" style="--ac2:' + (l.color || subject.color) + '"><span dir="auto">' + (l.n || i + 1) + '. ' + FY.esc(l.title) + '</span></button>'; }).join('');
       tabs.addEventListener('click', function (e) {
         var b = e.target.closest('[data-go]'); if (!b) return;
@@ -208,9 +218,10 @@
     var subs = (cfg && cfg.subjects) || [];
     mount.innerHTML = subs.map(function (s) {
       return '<article class="subcard reveal" style="--ac:' + (s.color || '#0f766e') + '">' +
+        '<div class="cover">' + (COVER[s.id] || COVER.anatomy) + '</div>' +
         '<div class="top"><div class="ico">' + artFor(s) + '</div><div><h3>' + FY.esc(s.ar) + '</h3><div class="en2">' + FY.esc(s.en) + '</div></div></div>' +
         '<div class="cnt" data-cnt="' + FY.esc(s.id) + '">…</div>' +
-        '<div class="acts"><a class="prim" href="' + FY.esc(s.explain) + '">الشرح</a><a href="' + FY.esc(s.questions) + '">الأسئلة</a></div></article>';
+        '<div class="acts"><a class="prim" href="' + FY.esc(s.explain) + '">Lectures</a><a href="' + FY.esc(s.questions) + '">Questions</a></div></article>';
     }).join('');
     FY.reveal(mount);
     subs.forEach(function (s) {
@@ -219,7 +230,7 @@
         var nl = (d && d.lectures && d.lectures.length) || 0;
         var nq = (d && d.questions && d.questions.length) || 0;
         var ns = (d && d.stations && d.stations.length) || 0;
-        cell.innerHTML = '<b style="font-size:15px">' + nl + '</b> محاضرة · <b style="font-size:15px">' + nq + '</b> سؤال' + (ns ? ' · <b style="font-size:15px">' + ns + '</b> عملي' : '');
+        cell.innerHTML = '<b style="font-size:15px">' + nl + '</b> lectures · <b style="font-size:15px">' + nq + '</b> questions' + (ns ? ' · <b style="font-size:15px">' + ns + '</b> practical' : '');
       });
     });
     var chips = $('#hero-chips');
