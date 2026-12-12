@@ -219,7 +219,7 @@
     mount.innerHTML = subs.map(function (s) {
       return '<article class="subcard reveal" style="--ac:' + (s.color || '#0f766e') + '">' +
         '<div class="cover">' + (COVER[s.id] || COVER.anatomy) + '</div>' +
-        '<div class="top"><div class="ico">' + artFor(s) + '</div><div><h3>' + FY.esc(s.ar) + '</h3><div class="en2">' + FY.esc(s.en) + '</div></div></div>' +
+        '<div class="top"><div class="ico">' + artFor(s) + '</div><div><h3>' + FY.esc(s.ar) + '</h3>' + (s.en && s.en !== s.ar ? '<div class="en2">' + FY.esc(s.en) + '</div>' : '') + '</div></div>' +
         '<div class="cnt" data-cnt="' + FY.esc(s.id) + '">…</div>' +
         '<div class="acts"><a class="prim" href="' + FY.esc(s.explain) + '">Lectures</a><a href="' + FY.esc(s.questions) + '">Questions</a></div></article>';
     }).join('');
