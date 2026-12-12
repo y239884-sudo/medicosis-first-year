@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الهستولوجي · أسئلة · Medicosis سنة أولى</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="بنك أسئلة الهستولوجي لسنة أولى طب">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="prog"></div>
+<header id="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="logo">M</span><span>Medicosis <small>· سنة أولى</small></span></a>
+    <span class="sp"></span>
+    <button class="tb" data-theme-btn type="button"><span data-theme-label>ليلي</span></button>
+    <a class="tb" href="index.html">الرئيسية</a>
+  </div>
+  <div class="tools"><input id="q" type="search" placeholder="ابحث في الصفحة..."><button class="tb" data-print type="button">طباعة</button><a class="tb" href="Histology.html">الشرح</a></div>
+  <div id="tabs"><button class="tab on" data-tab="bank" style="--ac2:#1d4ed8" type="button">❓ بنك الأسئلة</button><button class="tab" data-tab="stations" style="--ac2:#1d4ed8" type="button">العملي</button></div>
+</header>
+<main>
+<section class="sec active" id="bank">
+  <div class="sh" style="--ac:#1d4ed8"><div><h2 id="subjTitle">الهستولوجي</h2><p><span id="subjEn" style="direction:ltr;display:inline-block">Histology</span> · بنك الأسئلة</p></div></div>
+  <div id="app"></div>
+</section>
+<section class="sec" id="stations">
+  <div class="sh" style="--ac:#1d4ed8"><div><h2>العملي</h2><p>صور سلايدات وأسئلة عليها · إظهار الإجابة · مرجعية · خلط</p></div></div>
+  <div id="stbox"></div>
+</section>
+</main>
+<footer>
+  <p><b>Medicosis</b> · مكتبة مذاكرة من إعداد <i>Yahya Ali</i></p>
+  <p><a href="index.html">الرئيسية</a> · <a href="https://y239884-sudo.github.io/med-files/">الموقع الأساسي</a></p>
+  <p style="font-size:12px">سنة أولى · <span id="yr"></span></p>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/qbank.js"></script>
+<script>(function(){
+  var id="histology";
+  var tabs=document.getElementById('tabs');
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('[data-tab]'); if(!b) return;
+    [].forEach.call(tabs.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x===b)});
+    document.getElementById('bank').classList.toggle('active', b.getAttribute('data-tab')==='bank');
+    document.getElementById('stations').classList.toggle('active', b.getAttribute('data-tab')==='stations');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  var mount=document.createElement('div'); mount.id='stations';
+  document.getElementById('stbox').appendChild(mount);
+  FY.initBank(id);
+})();</script>
+</body>
+</html>
