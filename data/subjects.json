@@ -1,15 +1,15 @@
 {
  "site": {
   "brand": "Medicosis",
-  "tag": "سنة أولى",
+  "tag": "First year",
   "credit": "Yahya Ali",
   "main_site": "https://y239884-sudo.github.io/med-files/"
  },
- "_howto": "لإضافة مادة: زوّد عنصر هنا واعمل ملفين بنفس الاسمين. لإضافة محاضرة أو أسئلة: عدّل ملف data/<id>.json بس، مش محتاج تلمس الكود.",
+ "_howto": "To add a subject: add an entry here and create its two pages. To add a lecture, questions or a station: edit data/<id>.json only, no code changes.",
  "subjects": [
   {
    "id": "anatomy",
-   "ar": "التشريح",
+   "ar": "Anatomy",
    "en": "Anatomy",
    "icon": "🦴",
    "color": "#0f766e",
@@ -18,7 +18,7 @@
   },
   {
    "id": "histology",
-   "ar": "الهستولوجي",
+   "ar": "Histology",
    "en": "Histology",
    "icon": "🔬",
    "color": "#1d4ed8",
@@ -27,7 +27,7 @@
   },
   {
    "id": "physiology",
-   "ar": "الفسيولوجي",
+   "ar": "Physiology",
    "en": "Physiology",
    "icon": "🫀",
    "color": "#b91c1c",
@@ -36,7 +36,7 @@
   },
   {
    "id": "biochemistry",
-   "ar": "الكيمياء الحيوية",
+   "ar": "Biochemistry",
    "en": "Biochemistry",
    "icon": "⚗️",
    "color": "#7c3aed",
@@ -45,7 +45,7 @@
   },
   {
    "id": "embryology",
-   "ar": "الأجنة",
+   "ar": "Embryology",
    "en": "Embryology",
    "icon": "🥚",
    "color": "#b45309",
