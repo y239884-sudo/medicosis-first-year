@@ -196,7 +196,7 @@ html{scroll-behavior:smooth}
 .subgrid{gap:14px}
 .subcard{position:relative;border-radius:var(--r2);border:1px solid var(--bd);border-top:0;padding:16px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
 .subcard::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:var(--ac)}
-.subcard::after{content:"";position:absolute;inset-inline-start:-46px;bottom:-52px;width:120px;height:120px;border-radius:50%;background:color-mix(in srgb,var(--ac) 8%,transparent);pointer-events:none}
+.subcard::after{content:none}
 .subcard:hover{transform:translateY(-4px);box-shadow:0 18px 34px -20px rgba(20,30,60,.45)}
 .subcard:active{transform:translateY(-1px) scale(.995)}
 .subcard .ico{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--ac) 14%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);position:relative;z-index:1}
