@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الكيمياء الحيوية · شرح · Medicosis سنة أولى</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="شرح الكيمياء الحيوية لسنة أولى طب">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="prog"></div>
+<header id="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="logo">M</span><span>Medicosis <small>· سنة أولى</small></span></a>
+    <span class="sp"></span>
+    <button class="tb" data-theme-btn type="button"><span data-theme-label>ليلي</span></button>
+    <a class="tb" href="index.html">الرئيسية</a>
+  </div>
+  <div class="tools"><input id="q" type="search" placeholder="ابحث في الصفحة..."><button class="tb" data-print type="button">طباعة</button><a class="tb" href="Biochemistry_Questions.html">الأسئلة</a></div>
+  <div id="tabs"></div>
+</header>
+<main>
+<div id="lectures"></div>
+</main>
+<footer>
+  <p><b>Medicosis</b> · مكتبة مذاكرة من إعداد <i>Yahya Ali</i></p>
+  <p><a href="index.html">الرئيسية</a> · <a href="https://y239884-sudo.github.io/med-files/">الموقع الأساسي</a></p>
+  <p style="font-size:12px">سنة أولى · <span id="yr"></span></p>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/qbank.js"></script>
+<script>(function(){
+  var id="biochemistry";
+  FY.loadJSON('data/subjects.json').then(function(cfg){
+    var s=((cfg&&cfg.subjects)||[]).filter(function(x){return x.id===id})[0]||{id:id,ar:id,en:id,color:'#0f766e'};
+    document.documentElement.style.setProperty('--ac', s.color||'#0f766e');
+    document.title=s.ar+' · شرح · Medicosis سنة أولى';
+    return FY.loadJSON('data/'+id+'.json').then(function(d){ FY.renderLectures(d||{}, s); });
+  });
+})();</script>
+</body>
+</html>
