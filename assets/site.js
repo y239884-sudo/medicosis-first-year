@@ -127,11 +127,12 @@
     document.body.appendChild(el);
     var last = 0;
     window.addEventListener('scroll', function () {
-      var y = window.scrollY;
-      el.classList.toggle('show', y > 160 || y < last - 40);
+      var y = window.scrollY, up = y < last - 24;
+      el.classList.toggle('show', y < 140 || up);
       last = y;
     }, { passive: true });
     setTimeout(function () { el.classList.add('show'); }, 900);
+    setTimeout(function () { if (window.scrollY > 140) el.classList.remove('show'); }, 2600);
   };
 
   FY.boot = function () {
