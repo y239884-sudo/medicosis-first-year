@@ -1,5 +1,5 @@
 /* Medicosis first year - offline cache */
-var V = 'fy-v1';
+var V = 'fy-v2';
 var CORE = [
   './', 'index.html', 'manifest.webmanifest', 'assets/icon.svg',
   'assets/site.css', 'assets/site.js', 'assets/qbank.js',
