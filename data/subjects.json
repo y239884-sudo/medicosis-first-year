@@ -1,0 +1,56 @@
+{
+ "site": {
+  "brand": "Medicosis",
+  "tag": "سنة أولى",
+  "credit": "Yahya Ali",
+  "main_site": "https://y239884-sudo.github.io/med-files/"
+ },
+ "_howto": "لإضافة مادة: زوّد عنصر هنا واعمل ملفين بنفس الاسمين. لإضافة محاضرة أو أسئلة: عدّل ملف data/<id>.json بس، مش محتاج تلمس الكود.",
+ "subjects": [
+  {
+   "id": "anatomy",
+   "ar": "التشريح",
+   "en": "Anatomy",
+   "icon": "🦴",
+   "color": "#0f766e",
+   "explain": "Anatomy.html",
+   "questions": "Anatomy_Questions.html"
+  },
+  {
+   "id": "histology",
+   "ar": "الهستولوجي",
+   "en": "Histology",
+   "icon": "🔬",
+   "color": "#1d4ed8",
+   "explain": "Histology.html",
+   "questions": "Histology_Questions.html"
+  },
+  {
+   "id": "physiology",
+   "ar": "الفسيولوجي",
+   "en": "Physiology",
+   "icon": "🫀",
+   "color": "#b91c1c",
+   "explain": "Physiology.html",
+   "questions": "Physiology_Questions.html"
+  },
+  {
+   "id": "biochemistry",
+   "ar": "الكيمياء الحيوية",
+   "en": "Biochemistry",
+   "icon": "⚗️",
+   "color": "#7c3aed",
+   "explain": "Biochemistry.html",
+   "questions": "Biochemistry_Questions.html"
+  },
+  {
+   "id": "embryology",
+   "ar": "الأجنة",
+   "en": "Embryology",
+   "icon": "🥚",
+   "color": "#b45309",
+   "explain": "Embryology.html",
+   "questions": "Embryology_Questions.html"
+  }
+ ]
+}
