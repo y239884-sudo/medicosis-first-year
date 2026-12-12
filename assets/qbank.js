@@ -84,10 +84,22 @@
     var scoreTxt = S.mode === 'practice'
       ? (function () { var r = 0; S.ids.forEach(function (id) { if (S.answers[id] === S.byId[id].correct) r++; }); return 'صح ' + r + ' من ' + answered; })()
       : answered + ' من ' + S.ids.length + ' متجاوب';
+    var pctDone = S.ids.length ? Math.round(answered * 100 / S.ids.length) : 0;
     return '<div class="scorebar"><span>' + (S.mode === 'exam' ? 'امتحان' : 'تدريب') + '</span><span class="sp"></span><span>' + scoreTxt + '</span>' +
-      '<button data-finish="1" class="' + (S.mode === 'exam' ? '' : 'rs') + '">' + (S.mode === 'exam' ? 'سلّم' : 'خلّص') + '</button></div>' +
+      '<button data-finish="1" class="' + (S.mode === 'exam' ? '' : 'rs') + '">' + (S.mode === 'exam' ? 'سلّم' : 'خلّص') + '</button>' +
+      '<div class="pbar" style="width:' + pctDone + '%"></div></div>' +
       navHTML() + '<div id="qbox">' + qcardHTML(q, S.idx, S.ids.length) + '</div>' +
       '<div class="actions"><button class="ghost" data-prev="1"' + (S.idx === 0 ? ' disabled' : '') + '>⟶ السابق</button><button data-next="1">التالي ⟵</button></div>';
+  }
+
+  function ringSVG(pct) {
+    return '<svg class="ring" width="152" height="152" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5a4"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs>' +
+      '<circle class="bgc" cx="50" cy="50" r="45"/><circle class="fgc" cx="50" cy="50" r="45"/><text x="50" y="58" text-anchor="middle">' + pct + '%</text></svg>';
+  }
+  function animateRing() {
+    var c = document.querySelector('.ring .fgc'); if (!c) return;
+    var pct = S.ids.length ? Math.round(Object.keys(S.answers).filter(function (id) { return S.answers[id] === S.byId[id].correct; }).length * 100 / S.ids.length) : 0;
+    requestAnimationFrame(function () { c.style.strokeDashoffset = String(283 * (1 - pct / 100)); });
   }
 
   /* ---------- result ---------- */
@@ -100,7 +112,7 @@
       rows += '<div class="row ' + cls + '"><b>' + (i + 1) + '</b><span style="flex:1">' + esc(q.q) + '</span><b style="color:' + (cls === 'ok' ? 'var(--ok)' : cls === 'no' ? 'var(--bad)' : 'var(--mut)') + '">' + (a == null ? '—' : 'ABCDE'[a]) + '</b></div>';
     });
     var pct = S.ids.length ? Math.round(right * 100 / S.ids.length) : 0;
-    return '<div class="rescard"><div class="big">' + pct + '%</div><div style="font-weight:800">' + right + ' من ' + S.ids.length + '</div>' +
+    return '<div class="rescard">' + ringSVG(pct) + '<div style="font-weight:800">' + right + ' من ' + S.ids.length + '</div>' +
       '<div class="line"><span class="r">صح ' + right + '</span><span class="w">غلط ' + wrong + '</span><span class="b">فاضي ' + blank + '</span></div>' +
       '<div class="actions" style="justify-content:center"><button data-retry-wrong="1">راجع الغلط بس</button><button class="ghost" data-again="1">جلسة جديدة</button></div></div>' +
       '<h3 style="margin:14px 0 6px">المراجعة</h3><div class="rev">' + rows + '</div>';
@@ -110,7 +122,7 @@
   function render() {
     var app = $('#app'); if (!app) return;
     if (!S.started) { app.innerHTML = setupHTML(); return; }
-    if (S.finished) { app.innerHTML = resultHTML(); return; }
+    if (S.finished) { app.innerHTML = resultHTML(); animateRing(); return; }
     app.innerHTML = runHTML();
   }
 
@@ -147,6 +159,7 @@
       if (t.hasAttribute('data-drop')) { clearSave(); render(); return; }
       if (t.hasAttribute('data-opt')) {
         var q = cur(); if (!q) return;
+        FY.ripple(t, e);
         var oi = parseInt(t.getAttribute('data-opt'), 10);
         if (S.mode === 'practice' && S.answers[q.id] != null) return;
         S.answers[q.id] = oi; save(); render(); return;
@@ -154,7 +167,12 @@
       if (t.hasAttribute('data-jump')) { S.idx = parseInt(t.getAttribute('data-jump'), 10); save(); render(); return; }
       if (t.hasAttribute('data-next')) { if (S.idx < S.ids.length - 1) { S.idx++; save(); render(); } return; }
       if (t.hasAttribute('data-prev')) { if (S.idx > 0) { S.idx--; save(); render(); } return; }
-      if (t.hasAttribute('data-finish')) { S.finished = true; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (t.hasAttribute('data-finish')) {
+        S.finished = true; save(); render();
+        var right = S.ids.filter(function (id) { return S.answers[id] === S.byId[id].correct; }).length;
+        if (S.ids.length && right / S.ids.length >= 0.8) FY.confetti();
+        window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+      }
       if (t.hasAttribute('data-again')) { S.started = false; S.finished = false; clearSave(); render(); return; }
       if (t.hasAttribute('data-retry-wrong')) {
         var wrongList = S.ids.filter(function (id) { return S.answers[id] != null && S.answers[id] !== S.byId[id].correct; });
@@ -227,6 +245,7 @@
       S.byId = {}; (S.data.questions || []).forEach(function (q) { S.byId[q.id] = q; });
       bind(); render();
       $('#stations').innerHTML = stationsHTML(); bindStations();
+      FY.reveal(); FY.quickNav(S.sub);
     });
   };
 })();
