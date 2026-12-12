@@ -1,35 +1,35 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>الهستولوجي · شرح · Medicosis سنة أولى</title>
+<title>Histology · Lectures · Medicosis First year</title>
 <meta name="theme-color" content="#0f766e">
-<meta name="description" content="شرح الهستولوجي لسنة أولى طب">
+<meta name="description" content="Lecture notes for Histology, first year">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" id="theme" href="assets/themes/medicosis.css">
 </head>
 <body>
 <div id="prog"></div>
 <header id="top">
   <div class="bar">
-    <a class="brand" href="index.html"><span class="logo">M</span><span>Medicosis <small>· سنة أولى</small></span></a>
+    <a class="brand" href="index.html"><span class="logo">M</span><span>Medicosis <small>· First year</small></span></a>
     <span class="sp"></span>
-    <button class="tb" data-theme-btn type="button"><span data-theme-label>ليلي</span></button>
-    <a class="tb" href="index.html">الرئيسية</a>
+    <button class="tb" data-theme-btn type="button"><span data-theme-label>Dark</span></button>
+    <a class="tb" href="index.html">Home</a>
   </div>
-  <div class="tools"><input id="q" type="search" placeholder="ابحث في الصفحة..."><button class="tb" data-print type="button">طباعة</button><a class="tb" href="Histology_Questions.html">الأسئلة</a></div>
+  <div class="tools"><input id="q" type="search" placeholder="Search this page..."><button class="tb" data-print type="button">Print</button><a class="tb" href="Histology_Questions.html">Questions</a></div>
   <div id="tabs"></div>
 </header>
 <main>
 <div id="lectures"></div>
 </main>
 <footer>
-  <p><b>Medicosis</b> · مكتبة مذاكرة من إعداد <i>Yahya Ali</i></p>
-  <p><a href="index.html">الرئيسية</a> · <a href="https://y239884-sudo.github.io/med-files/">الموقع الأساسي</a></p>
-  <p style="font-size:12px">سنة أولى · <span id="yr"></span></p>
+  <p><b>Medicosis</b> · First year study library by <i>Yahya Ali</i></p>
+  <p><a href="index.html">Home</a> · <a href="https://y239884-sudo.github.io/med-files/">Main site</a> · <span id="yr"></span></p>
 </footer>
 <script src="assets/site.js"></script>
 <script src="assets/qbank.js"></script>
@@ -38,7 +38,7 @@
   FY.loadJSON('data/subjects.json').then(function(cfg){
     var s=((cfg&&cfg.subjects)||[]).filter(function(x){return x.id===id})[0]||{id:id,ar:id,en:id,color:'#0f766e'};
     document.documentElement.style.setProperty('--ac', s.color||'#0f766e');
-    document.title=s.ar+' · شرح · Medicosis سنة أولى';
+    document.title=s.en+' · Lectures · Medicosis First year';
     return FY.loadJSON('data/'+id+'.json').then(function(d){ FY.renderLectures(d||{}, s); });
   });
 })();</script>
