@@ -1,0 +1,15 @@
+{
+ "_schema": {
+  "lectures": "[{n, id, title, source, color, blocks:[{t:'mm'|'imp'|'card'|'table'|'en'|'ar'|'mech'|'simple'|'egy'|'memo'|'joke'|'orig', ...}]}]",
+  "questions": "[{id, lesson, source, q, options:[...], correct:<index>, why}]",
+  "stations": "[{id, title, slide, image, questions:[{q, a}]}]"
+ },
+ "subject": {
+  "id": "embryology",
+  "ar": "الأجنة",
+  "en": "Embryology"
+ },
+ "lectures": [],
+ "questions": [],
+ "stations": []
+}
