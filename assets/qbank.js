@@ -205,6 +205,7 @@
       var marked = bm.indexOf(s.id) >= 0;
       return '<section class="stn"><div class="hd"><span class="nm">' + esc(s.title || 'Station') + '</span>' + (S.hideSlide ? '' : (s.slide ? '<span class="sl">Slide ' + esc(s.slide) + '</span>' : '')) +
         '<span class="sp"></span><button class="bm' + (marked ? ' on' : '') + '" data-bm="' + esc(s.id) + '">' + (marked ? '★ Saved' : '☆ Save') + '</button></div>' +
+        '<div class="cap">' + (S.hideSlide ? 'Slide photo' : 'Slide photo · ' + (s.slide ? esc(s.slide) : '1')) + '</div>' +
         '<div class="img">' + (s.image ? '<img src="' + esc(s.image) + '" alt="' + esc(s.title || '') + '" loading="lazy">' : '<div style="color:#94a3b8;padding:26px 10px;font-size:13.5px">The image goes here</div>') + '</div>' +
         '<div class="qs2">' + (s.questions || []).map(function (q, i) {
           return '<div class="item"><div class="qtext"><span class="num2">' + (i + 1) + '</span><span dir="auto">' + esc(q.q) + '</span></div><button class="rv-btn" data-rev="1">Reveal answer</button><div class="ans">' + esc(q.a) + '</div></div>';
