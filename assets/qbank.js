@@ -199,7 +199,7 @@
       '<button class="ghost" id="stHide">' + (S.hideSlide ? 'Show slide numbers' : 'Hide slide numbers') + '</button>' +
       '<button class="ghost" id="stBm">' + (onlyBm ? 'Show all' : 'Bookmarked (' + bm.length + ')') + '</button></div>';
     if (!st.length) {
-      return head + '<div class="empty"><div class="em">✍️</div><h3>The practical section is empty for now</h3><p>This is where the slide photo goes, with numbered questions on it, a reveal-answer button, bookmarks, shuffle and hide-slide-number.</p></div>';
+      return head + '<div class="empty"><div class="em">✍️</div><h3>No stations yet</h3><p>Each station is a slide photo with numbered questions and a reveal button.</p></div>';
     }
     return head + list.map(function (s) {
       var marked = bm.indexOf(s.id) >= 0;
