@@ -85,6 +85,92 @@
       ? (function () { var r = 0; S.ids.forEach(function (id) { if (S.answers[id] === S.byId[id].correct) r++; }); return 'Right ' + r + ' of ' + answered; })()
       : answered + ' of ' + S.ids.length + ' answered';
     var pctDone = S.ids.length ? Math.round(answered * 100 / S.ids.length) : 0;
+(function () {
+  var FY = window.FY, $ = FY.$, $$ = FY.$$, esc = FY.esc;
+  var S = { data: null, sub: null, cfg: null, mode: 'practice', count: 20, lesson: 'all', source: 'all', shuffle: true,
+    ids: [], idx: 0, answers: {}, started: false, finished: false, demo: false };
+
+  var DEMO = [
+    { id: 'd1', lesson: 'Example', source: 'Sample question', q: 'Which of the following is the powerhouse of the cell?', options: ['Nucleus', 'Mitochondrion', 'Ribosome', 'Golgi apparatus', 'Lysosome'], correct: 1, why: 'The mitochondrion produces most of the cell ATP by oxidative phosphorylation, which is why it is called the powerhouse of the cell.' },
+    { id: 'd2', lesson: 'Example', source: 'Sample question', q: 'A cell is placed in a hypertonic solution. What happens to it?', options: ['It swells and bursts', 'It shrinks (crenation)', 'Nothing changes', 'It divides', 'It becomes turgid'], correct: 1, why: 'Water leaves the cell by osmosis towards the higher solute concentration outside, so the cell shrinks. This is crenation in animal cells.' },
+    { id: 'd3', lesson: 'Example', source: 'Sample question', q: 'Which tissue type lines the inner surface of blood vessels?', options: ['Simple squamous epithelium', 'Stratified squamous epithelium', 'Skeletal muscle', 'Cartilage', 'Adipose tissue'], correct: 0, why: 'Blood vessels are lined by a single layer of flat cells (simple squamous endothelium) to allow easy diffusion and a smooth surface for blood flow.' },
+    { id: 'd4', lesson: 'Example', source: 'Sample question', q: 'The sternum is an example of which type of bone?', options: ['Long bone', 'Short bone', 'Flat bone', 'Irregular bone', 'Sesamoid bone'], correct: 2, why: 'Flat bones are thin and often curved, with two plates of compact bone around spongy bone, as in the sternum and the skull vault.' }
+  ];
+
+  function sessKey() { return 'fy-qb-' + (S.sub ? S.sub.id : 'x'); }
+  function bmKey() { return 'fy-bm-' + (S.sub ? S.sub.id : 'x'); }
+  function save() {
+    if (S.demo || !S.started) return;
+    FY.store.set(sessKey(), { mode: S.mode, count: S.count, lesson: S.lesson, source: S.source, shuffle: S.shuffle,
+      ids: S.ids, idx: S.idx, answers: S.answers, started: S.started, finished: S.finished });
+  }
+  function clearSave() { FY.store.del(sessKey()); }
+
+  /* ---------- setup ---------- */
+  function lessons() {
+    var set = {}; (S.data.questions || []).forEach(function (q) { if (q.lesson) set[q.lesson] = 1; });
+    return Object.keys(set);
+  }
+  function sources() {
+    var set = {}; (S.data.questions || []).forEach(function (q) { if (q.source) set[q.source] = 1; });
+    return Object.keys(set);
+  }
+  function pool() {
+    return (S.data.questions || []).filter(function (q) {
+      return (S.lesson === 'all' || q.lesson === S.lesson) && (S.source === 'all' || q.source === S.source);
+    });
+  }
+  function shuffleArr(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function setupHTML() {
+    var qs = (S.data.questions || []);
+    var saved = FY.store.get(sessKey(), null);
+    var resume = (saved && saved.started && !saved.finished && saved.ids && saved.ids.length)
+      ? '<div class="resume"><span>You have a saved session · ' + (saved.mode === 'exam' ? 'Exam' : 'Practice') + ' · ' + Object.keys(saved.answers || {}).length + ' / ' + saved.ids.length + '</span><span style="flex:1"></span><button data-resume="1">Resume</button><button class="x" data-drop="1">Start over</button></div>' : '';
+    if (!qs.length) {
+      return resume + '<div class="empty"><div class="em">❓</div><h3>The question bank is empty for now</h3><p>As soon as the ' + esc(S.sub.ar) + ' questions arrive they will land here with everything:</p><ul><li>MCQ with five options, the right answer and its reason</li><li>A tag on every question: the lecture and the source</li><li>Filter by lecture and by source</li><li>Practice mode (feedback after each) and Exam mode (result at the end)</li><li>10 / 20 / 40 / all · shuffle · question navigator · a saved session that resumes</li><li>A practical section: slide photos with questions on them</li></ul><p>You can also see the whole flow on a small demo without waiting for content.</p><button class="btn go" data-demo="1" style="border:0;cursor:pointer">Try a quick demo (4 questions)</button></div>';
+    }
+    return resume + '<div class="setup"><div class="seg" id="modeSeg"><button data-mode="practice" class="' + (S.mode === 'practice' ? 'on' : '') + '">Practice<small>Feedback after each question</small></button><button data-mode="exam" class="' + (S.mode === 'exam' ? 'on' : '') + '">Exam<small>Result at the end</small></button></div>' +
+      '<div class="fields"><div class="field"><label>Lecture</label><select class="sel2" id="fLesson"><option value="all">All lectures</option>' + lessons().map(function (l) { return '<option' + (S.lesson === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label>Source</label><select class="sel2" id="fSource"><option value="all">All sources</option>' + sources().map(function (l) { return '<option' + (S.source === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label>Questions</label><select class="sel2" id="fCount"><option value="10">10</option><option value="20"' + (S.count === 20 ? ' selected' : '') + '>20</option><option value="40">40</option><option value="all">All</option></select></div>' +
+      '<div class="field"><label>Order</label><label class="switch"><input type="checkbox" id="fShuffle"' + (S.shuffle ? ' checked' : '') + '> Shuffle</label></div></div>' +
+      '<div class="actions"><button id="startBtn">Start ' + (S.mode === 'exam' ? 'exam' : 'practice') + '</button></div>' +
+      '<p class="cnt" id="poolInfo" style="color:var(--mut);font-size:13px;margin:8px 0 0">' + qs.length + ' questions available in ' + esc(S.sub.ar) + '</p></div>';
+  }
+
+  /* ---------- run ---------- */
+  function cur() { return S.byId[S.ids[S.idx]]; }
+  function qcardHTML(q, i, total) {
+    var picked = S.answers[q.id];
+    var done = S.mode === 'practice' && picked != null;
+    var cls = 'q' + (done ? ' done' : '');
+    var opts = q.options.map(function (o, oi) {
+      var c = 'o';
+      if (done) { if (oi === q.correct) c += ' ok'; else if (oi === picked) c += ' no'; }
+      else if (picked === oi) c += ' pick';
+      return '<button class="' + c + '" data-opt="' + oi + '"><b>' + 'ABCDE'[oi] + ')</b> ' + esc(o) + '</button>';
+    }).join('');
+    return '<div class="' + cls + '"><div class="qh"><span class="qn">Question ' + (i + 1) + ' of ' + total + '</span>' + (q.lesson ? '<span class="tag">' + esc(q.lesson) + '</span>' : '') + (q.source ? '<span class="tag">' + esc(q.source) + '</span>' : '') + '</div>' +
+      '<p class="qs">' + esc(q.q) + '</p>' + opts +
+      '<div class="exp"><div class="exh">The right answer and why</div><div class="exb" dir="ltr"><b>Answer: ' + 'ABCDE'[q.correct] + '</b> — ' + esc(q.why || '') + '</div></div></div>';
+  }
+  function navHTML() {
+    return '<div class="qnav">' + S.ids.map(function (id, i) {
+      var a = S.answers[id], c = '';
+      if (S.mode === 'practice' && a != null) c = (a === S.byId[id].correct) ? 'ok' : 'no';
+      else if (a != null) c = 'ans';
+      if (i === S.idx) c += ' cur';
+      return '<button class="' + c + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+    }).join('') + '</div>';
+  }
+  function runHTML() {
+    var q = cur(); if (!q) return '';
+    var answered = Object.keys(S.answers).length;
+    var scoreTxt = S.mode === 'practice'
+      ? (function () { var r = 0; S.ids.forEach(function (id) { if (S.answers[id] === S.byId[id].correct) r++; }); return 'Right ' + r + ' of ' + answered; })()
+      : answered + ' of ' + S.ids.length + ' answered';
+    var pctDone = S.ids.length ? Math.round(answered * 100 / S.ids.length) : 0;
     return '<div class="scorebar"><span>' + (S.mode === 'exam' ? 'Exam' : 'Practice') + '</span><span class="sp"></span><span>' + scoreTxt + '</span>' +
       '<button data-finish="1" class="' + (S.mode === 'exam' ? '' : 'rs') + '">' + (S.mode === 'exam' ? 'Submit' : 'Finish') + '</button>' +
       '<div class="pbar" style="width:' + pctDone + '%"></div></div>' +
@@ -237,7 +323,7 @@
       S.sub = ((cfg && cfg.subjects) || []).filter(function (s) { return s.id === subjectId; })[0] || { id: subjectId, ar: subjectId, en: subjectId, color: '#0f766e' };
       document.documentElement.style.setProperty('--ac', S.sub.color || '#0f766e');
       var t = $('#subjTitle'); if (t) t.textContent = S.sub.ar;
-      var e2 = $('#subjEn'); if (e2) e2.textContent = S.sub.en;
+      var e2 = $('#subjEn'); if (e2) e2.textContent = S.sub.sub || S.sub.en;
       var ex = $('#toExplain'); if (ex) ex.href = S.sub.explain;
       return FY.loadJSON('data/' + subjectId + '.json');
     }).then(function (d) {
