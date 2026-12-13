@@ -185,7 +185,7 @@
         '<label class="mem reveal"><input type="checkbox" data-done="' + FY.esc(l.id) + '"' + (done ? ' checked' : '') + '> I have memorised this section</label></section>';
     });
     if (!L.length) {
-      html += '<section class="sec" id="empty"><div class="empty reveal"><div class="em">✍️</div><h3>Content is on its way</h3><p>As soon as the ' + FY.esc(subject.en) + ' lectures arrive they will appear here in this layout:</p><ul><li>A coloured mind map for every lecture</li><li>Key points and explanations in tables and comparison cards</li><li>Simple English and an Egyptian Arabic walk-through with a life example</li><li>The mechanism in steps, plus a Memory Aid</li><li>The original lecture page in a closed block</li></ul><p>This page reads from one data file, so adding a lecture is a data edit, not a rebuild.</p></div></section>';
+      html += '<section class="sec" id="empty"><div class="empty reveal"><div class="em">✍️</div><h3>No lectures yet</h3><p>Each ' + FY.esc(subject.en) + ' lecture will open here with a mind map, key points, a table and the original page.</p></div></section>';
     }
     mount.innerHTML = html;
     if (tabs) {
