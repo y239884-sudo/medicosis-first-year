@@ -1,8 +1,8 @@
 {
- "name": "Medicosis · سنة أولى",
+ "name": "Medicosis · First year",
  "short_name": "Medicosis 1",
- "lang": "ar",
- "dir": "rtl",
+ "lang": "en",
+ "dir": "ltr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
