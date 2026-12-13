@@ -82,4 +82,4 @@ html[data-theme=dark] .o{background:#182033}
 html[data-theme=dark] .stn .img{background:linear-gradient(180deg,#1a2436,#141c2c)}
 
 /* score bar stays in flow so it never covers a question */
-.scorebar{position:static;top:auto}
+.scorebar{position:relative;top:auto}
