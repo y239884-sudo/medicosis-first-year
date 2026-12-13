@@ -33,6 +33,14 @@
   };
   FY.ART = ART;
 
+  var RINGS = '<div class="rings"><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<g fill="none" stroke="currentColor" stroke-opacity=".30" stroke-width="1">' +
+    '<circle cx="318" cy="196" r="52"/><circle cx="318" cy="196" r="86"/><circle cx="318" cy="196" r="120"/><circle cx="318" cy="196" r="154"/>' +
+    '<circle cx="54" cy="52" r="40"/><circle cx="54" cy="52" r="72"/></g>' +
+    '<g fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1"><path d="M0 214h400M0 134h400M0 54h400"/></g></svg></div>';
+  FY.RINGS = RINGS;
+
+
   var COVER = {
     anatomy: '<svg viewBox="0 0 320 78" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#0f766e" stroke-opacity=".55" stroke-width="2"><path d="M18 58c22-30 46-44 74-44s52 14 74 44"/><path d="M30 66c20-26 40-38 62-38s42 12 62 38"/></g><g fill="#0f766e" fill-opacity=".85"><circle cx="52" cy="34" r="9"/><circle cx="72" cy="26" r="7"/><circle cx="94" cy="22" r="6"/></g><g fill="none" stroke="#1d4ed8" stroke-opacity=".45" stroke-width="2"><path d="M170 60h60M200 60v-18M182 42h36"/><circle cx="182" cy="42" r="4"/><circle cx="218" cy="42" r="4"/></g><g fill="#1d4ed8" fill-opacity=".25"><rect x="244" y="18" width="58" height="44" rx="10"/></g><path d="M252 40h42" stroke="#1d4ed8" stroke-opacity=".6" stroke-width="3"/></svg>',
     histology: '<svg viewBox="0 0 320 78" preserveAspectRatio="xMidYMid slice"><g stroke="#7c3aed" stroke-opacity=".35" fill="#7c3aed" fill-opacity=".10"><circle cx="40" cy="26" r="18"/><circle cx="76" cy="48" r="22"/><circle cx="120" cy="24" r="16"/><circle cx="156" cy="52" r="20"/><circle cx="196" cy="26" r="18"/><circle cx="236" cy="50" r="21"/><circle cx="278" cy="26" r="17"/></g><g fill="#6d28d9" fill-opacity=".65"><circle cx="40" cy="26" r="4"/><circle cx="76" cy="48" r="5"/><circle cx="120" cy="24" r="4"/><circle cx="156" cy="52" r="5"/><circle cx="196" cy="26" r="4"/><circle cx="236" cy="50" r="5"/><circle cx="278" cy="26" r="4"/></g></svg>',
@@ -180,7 +188,7 @@
     L.forEach(function (l, i) {
       var done = FY.store.get('fy-done-' + subject.id, []).indexOf(l.id) >= 0;
       html += '<section class="sec" id="' + FY.esc(l.id) + '" style="--ac:' + (l.color || subject.color) + '">' +
-        '<div class="sh"><div class="art">' + artFor(subject) + '</div><div class="num">' + (l.n || i + 1) + '</div><div><h2>' + FY.esc(l.title) + '</h2>' + (l.source ? '<p>' + FY.esc(l.source) + '</p>' : '') + '</div></div>' +
+        '<div class="sh"><div class="art">' + artFor(subject) + '</div><div class="num">' + (l.n || i + 1) + '</div><div class="shtxt"><h2>' + FY.esc(l.title) + '</h2>' + (l.source ? '<p>' + FY.esc(l.source) + '</p>' : '') + '</div><span class="rule"></span></div>' +
         (l.blocks || []).map(blockHTML).join('') +
         '<label class="mem reveal"><input type="checkbox" data-done="' + FY.esc(l.id) + '"' + (done ? ' checked' : '') + '> I have memorised this section</label></section>';
     });
@@ -219,7 +227,7 @@
     mount.innerHTML = subs.map(function (s) {
       return '<article class="subcard reveal" style="--ac:' + (s.color || '#0f766e') + '">' +
         '<div class="cover">' + (s.cover ? '<img src="' + s.cover + '" alt="' + FY.esc(s.en) + '" loading="lazy">' : (COVER[s.id] || COVER.anatomy)) + '</div>' +
-        '<div class="top"><div class="ico">' + artFor(s) + '</div><div><h3>' + FY.esc(s.ar) + '</h3>' + (s.en && s.en !== s.ar ? '<div class="en2">' + FY.esc(s.en) + '</div>' : '') + '</div></div>' +
+        '<div class="top"><div class="ico">' + artFor(s) + '</div><div><h3>' + FY.esc(s.ar) + '</h3><div class="en2">' + FY.esc(s.sub || s.en) + '</div></div></div>' +
         '<div class="cnt" data-cnt="' + FY.esc(s.id) + '">…</div>' +
         '<div class="acts"><a class="prim" href="' + FY.esc(s.explain) + '">Lectures</a><a href="' + FY.esc(s.questions) + '">Questions</a></div></article>';
     }).join('');
@@ -241,7 +249,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var h = document.querySelector('.hero');
     if (h && !h.querySelector('.hero-art')) {
-      var d = document.createElement('div'); d.className = 'rings'; h.insertBefore(d, h.firstChild);
+      var d = document.createElement('div'); d.innerHTML = RINGS; h.insertBefore(d.firstChild, h.firstChild);
       var a = document.createElement('div'); a.className = 'hero-art'; a.innerHTML = ART.hero; h.appendChild(a);
       var b = document.createElement('div'); b.className = 'hero-art2'; b.innerHTML = ART.hero2; h.appendChild(b);
     }
