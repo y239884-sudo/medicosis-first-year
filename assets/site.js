@@ -172,10 +172,10 @@
     if (!mount) return;
     var L = (data && data.lectures) || [];
     var ov = '<section class="sec active" id="overview"><div class="hero"><div class="rings"></div><div class="hero-art2">' + ART.hero2 + '</div><div class="hero-art">' + artFor(subject) + '</div>' +
-      '<p class="kick">' + FY.esc(subject.en.toUpperCase()) + '</p><h1>' + FY.esc(subject.en) + '</h1><p class="sub">Lecture notes in the same layout as the lecture pages</p>' +
+      '<p class="kick">' + FY.esc(subject.en.toUpperCase()) + '</p><h1>' + FY.esc(subject.en) + '</h1><p class="sub">Lecture notes and questions</p>' +
       (L.length ? '<div class="chips">' + L.map(function (l) { return '<span class="chip">' + FY.esc(l.title) + '</span>'; }).join('') + '</div>' : '') +
       '<div class="badge">Yahya Ali</div><br><a class="btn" href="#lectures">' + (L.length ? 'Start studying ⬇' : 'Content coming soon') + '</a></div>' +
-      '<div class="note">On a phone: the tabs above open one lecture at a time, and the search box jumps to any word.</div></section>';
+      '<div class="note">Tabs open one lecture at a time. Search finds any word.</div></section>';
     var html = ov;
     L.forEach(function (l, i) {
       var done = FY.store.get('fy-done-' + subject.id, []).indexOf(l.id) >= 0;
@@ -218,7 +218,7 @@
     var subs = (cfg && cfg.subjects) || [];
     mount.innerHTML = subs.map(function (s) {
       return '<article class="subcard reveal" style="--ac:' + (s.color || '#0f766e') + '">' +
-        '<div class="cover">' + (COVER[s.id] || COVER.anatomy) + '</div>' +
+        '<div class="cover">' + (s.cover ? '<img src="' + s.cover + '" alt="' + FY.esc(s.en) + '" loading="lazy">' : (COVER[s.id] || COVER.anatomy)) + '</div>' +
         '<div class="top"><div class="ico">' + artFor(s) + '</div><div><h3>' + FY.esc(s.ar) + '</h3>' + (s.en && s.en !== s.ar ? '<div class="en2">' + FY.esc(s.en) + '</div>' : '') + '</div></div>' +
         '<div class="cnt" data-cnt="' + FY.esc(s.id) + '">…</div>' +
         '<div class="acts"><a class="prim" href="' + FY.esc(s.explain) + '">Lectures</a><a href="' + FY.esc(s.questions) + '">Questions</a></div></article>';
