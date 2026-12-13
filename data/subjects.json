@@ -22,7 +22,8 @@
     "licence": "CC0",
     "author": "MatthewHoobin",
     "page": "https://commons.wikimedia.org/wiki/File:Human_skeleton_and_mammal_skulls_in_the_Bolton_Museum_on_11_August_2024.jpg"
-   }
+   },
+   "sub": "Gross anatomy"
   },
   {
    "id": "histology",
@@ -38,7 +39,8 @@
     "licence": "CC BY 4.0",
     "author": "Otávio Astor Vaz Costa",
     "page": "https://commons.wikimedia.org/wiki/File:Histological_section_of_small_intestine_epithelial_tissue,_under_optical_microscope,_stained_with_HE.jpg"
-   }
+   },
+   "sub": "Microscopic tissue"
   },
   {
    "id": "physiology",
@@ -54,7 +56,8 @@
     "licence": "CC BY 4.0",
     "author": "Peterhcharlton",
     "page": "https://commons.wikimedia.org/wiki/File:12_lead_ECG.jpg"
-   }
+   },
+   "sub": "Organ function"
   },
   {
    "id": "biochemistry",
@@ -70,7 +73,8 @@
     "licence": "CC BY 4.0",
     "author": "Belikov Maxim",
     "page": "https://commons.wikimedia.org/wiki/File:Laboratory_equipment.jpg"
-   }
+   },
+   "sub": "Molecules and metabolism"
   },
   {
    "id": "embryology",
@@ -86,7 +90,8 @@
     "licence": "CC BY-SA 2.0",
     "author": "ZEISS Microscopy from Germany",
     "page": "https://commons.wikimedia.org/wiki/File:Early_human_embryos_(27872285595).jpg"
-   }
+   },
+   "sub": "Development"
   }
  ]
-}
+  }
