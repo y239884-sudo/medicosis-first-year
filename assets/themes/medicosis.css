@@ -35,3 +35,48 @@ h1,h2,h3,.brand,.tab,.tb,.sh h2,.seg button,.actions button,.btn,.subcard h3{fon
 .stn .img{background:#0b1220}
 .qnav2{background:color-mix(in srgb,var(--tab) 88%,transparent);border:1px solid var(--bd)}
 .qnav2 a.on{background:var(--ac)}
+
+/* ===== site-2 shapes, in his palette ===== */
+/* hero: engraved art inside thin concentric rings */
+.hero{position:relative;overflow:hidden}
+.hero .rings{position:absolute;inset:0;color:#fff;pointer-events:none;z-index:0}
+.hero .rings svg{width:100%;height:100%;display:block}
+.hero>*:not(.rings):not(.hero-art):not(.hero-art2){position:relative;z-index:2}
+.hero .hero-art{position:absolute;inset-inline-start:-18px;bottom:-26px;width:190px;opacity:.5;z-index:1;pointer-events:none}
+.hero .hero-art2{position:absolute;inset-inline-end:-30px;top:-30px;width:170px;opacity:.35;z-index:1;pointer-events:none}
+.hero .hero-art svg,.hero .hero-art2 svg{width:100%;height:auto;display:block}
+.hero .hero-art{color:#fff;opacity:.5;z-index:1}
+.hero .hero-art2{color:#fff;opacity:.35;z-index:1}
+/* section banner: numbered tile + hairline rule */
+.sh{display:flex;align-items:center;gap:12px}
+.sh .shtxt{flex:0 1 auto;min-width:0}
+.sh .rule{display:block;flex:1 1 30px;height:1px;min-width:24px;background:rgba(255,255,255,.4);margin-inline-start:6px}
+.sh .num{flex:0 0 auto}
+/* subject list card: side bar, icon tile, title + line under, count pill, buttons */
+.subcard{position:relative;overflow:hidden;border-radius:20px}
+.subcard::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:var(--ac);display:block}
+.subcard .cover{border-radius:20px 20px 0 0;margin:-20px -20px 14px}
+.subcard .top{gap:12px}
+.subcard .ico{width:46px;height:46px;border-radius:11px;flex:0 0 auto}
+.subcard h3{font-size:1.35rem;line-height:1.2;margin:0}
+.subcard .en2{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px}
+.subcard .cnt{font-size:12.5px;font-weight:700}
+.subcard .acts a{border-radius:10px;padding:10px 8px}
+/* top bar: soft pills */
+.tb{border-radius:999px;background:#fff;border:1px solid var(--bd);box-shadow:0 1px 2px rgba(20,30,60,.06)}
+html[data-theme=dark] .tb{background:var(--card)}
+/* cream choice rows */
+.o{background:#fbf7f1;border:1px solid var(--bd);border-radius:10px}
+html[data-theme=dark] .o{background:#182033}
+.o.ok{background:#e4f3ea;border-color:#2f7d4f;color:#173d2a}
+.o.no{background:#fbe9e9;border-color:#b3453f;color:#4a1a18}
+.o.pick{border-color:var(--ac);background:#eef4f8}
+/* progress bar: claret-style solid fill on a soft track */
+.scorebar{position:relative;padding-bottom:14px}
+.scorebar::before{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:5px;border-radius:8px;background:rgba(15,118,110,.16)}
+.scorebar .pbar{left:12px;bottom:6px;height:5px;border-radius:8px;background:linear-gradient(90deg,#0f766e,#1d4ed8);transition:width .25s ease}
+/* practical: caption above the plate */
+.stn .cap{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--mut);padding:9px 12px 0}
+.stn .img{background:linear-gradient(180deg,#e9eef7,#dee6f2);box-shadow:inset 0 2px 12px rgba(20,30,60,.14);padding:10px;margin-top:6px}
+.stn .img img{border-radius:8px;box-shadow:0 8px 20px rgba(20,30,60,.2)}
+html[data-theme=dark] .stn .img{background:linear-gradient(180deg,#1a2436,#141c2c)}
